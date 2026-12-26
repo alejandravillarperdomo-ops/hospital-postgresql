@@ -24,7 +24,7 @@ para facilitar el análisis posterior.
 
 **1. Filas duplicadas en `altas_bruto`**
 
-En altas_bruto, el mismo CSV entró dos veces, ya que importar añade filas a las que ya hay, y como la tabla en bruto no tiene clave primaria, PostgreSQL no avisó. Lo corregí con `DISTINCT`.
+En `altas_bruto` había 56.700 filas en lugar de 28.350: el mismo CSV entró dos veces, ya que importar añade filas a las que ya hay, y como la tabla en bruto no tiene clave primaria, PostgreSQL no avisó. Lo corregí con `DISTINCT`.
 
 **2. Datos mezclados en `estancias_bruto`**
 
