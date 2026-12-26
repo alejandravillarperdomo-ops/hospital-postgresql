@@ -4,6 +4,15 @@
 
 BEGIN;
 
+-- Tablas en bruto: los CSV del INE tal como llegan
+CREATE TABLE IF NOT EXISTS altas_bruto (
+    sexo TEXT, diagnostico TEXT, lugar TEXT, total TEXT
+);
+
+CREATE TABLE IF NOT EXISTS estancias_bruto (
+    sexo TEXT, diagnostico TEXT, lugar TEXT, total TEXT
+);
+
 -- A. Borrar la estrella anterior
 DROP TABLE IF EXISTS hechos_hospitalizacion, dim_tiempo, dim_sexo, dim_diagnostico, dim_lugar;
 
