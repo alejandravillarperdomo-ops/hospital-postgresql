@@ -1,3 +1,5 @@
+
+
 -- 01_crear.sql
 -- Crea las tablas vacías del esquema estrella
 -- Fuente: INE, Encuesta de Morbilidad Hospitalaria 2024
@@ -6,11 +8,11 @@ BEGIN;
 
 -- Tablas en bruto: los CSV del INE tal como llegan
 CREATE TABLE IF NOT EXISTS altas_bruto (
-    sexo TEXT, diagnostico TEXT, lugar TEXT, total TEXT
+        sexo TEXT, diagnostico TEXT, lugar TEXT, total TEXT, anio INTEGER
 );
 
 CREATE TABLE IF NOT EXISTS estancias_bruto (
-    sexo TEXT, diagnostico TEXT, lugar TEXT, total TEXT
+        sexo TEXT, diagnostico TEXT, lugar TEXT, total TEXT, anio INTEGER
 );
 
 -- A. Borrar la estrella anterior

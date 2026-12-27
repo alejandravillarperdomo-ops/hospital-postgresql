@@ -6,7 +6,7 @@ BEGIN;
 -- 4. LLENAR LOS HECHOS
 INSERT INTO hechos_hospitalizacion
 SELECT
-    2024,
+    a.anio,
     s.id_sexo,
     d.id_diagnostico,
     l.id_lugar,
@@ -17,6 +17,7 @@ INNER JOIN estancias_bruto AS e
     ON  a.sexo = e.sexo
     AND a.diagnostico = e.diagnostico
     AND a.lugar = e.lugar
+	AND a.anio = e.anio
 INNER JOIN dim_sexo        AS s ON s.nombre = a.sexo
 INNER JOIN dim_diagnostico AS d ON d.nombre = a.diagnostico
 INNER JOIN dim_lugar       AS l ON l.nombre = a.lugar;

@@ -4,7 +4,8 @@
 BEGIN;
 
 -- 3. LLENAR LAS DIMENSIONES
-INSERT INTO dim_tiempo (anio) VALUES (2024);
+INSERT INTO dim_tiempo (anio)
+SELECT DISTINCT anio FROM altas_bruto ORDER BY anio;
 
 INSERT INTO dim_sexo (nombre)
 SELECT DISTINCT sexo FROM altas_bruto ORDER BY sexo;
