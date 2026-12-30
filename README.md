@@ -30,6 +30,7 @@ para facilitar el análisis posterior.
 6. Ejecutar `03_hechos.sql`
 7. Comprobar un dato conocido con `comprobar-coruna.sql`
 8. Ejecutar una a una las consultas de `04_calidad.sql`
+9. Ejecutar una a una las consultas de `05_analisis.sql`
 
 ## Problemas resueltos
 
@@ -69,9 +70,24 @@ Entre los diagnósticos con más datos ausentes hay combinaciones que no
 pueden darse, como embarazo en hombres o hiperplasia de próstata en mujeres.
 Los he dejado como `NULL` y no como 0, porque el INE no publica esa cifra.
 
+## Resultados (España, 2024)
+
+Consultas en `05_analisis.sql`:
+
+- **Más altas:** enfermedades digestivas (630.967), respiratorias (619.809)
+  y circulatorias (599.636). Suman el 37 % del total.
+- **Más días de ingreso:** los trastornos mentales son el 2,5 % de las altas,
+  pero el 17,6 % de los días, con 55,4 días de media por alta.
+- **Diferencia entre sexos:** 8,6 días por alta en hombres y 7,2 en mujeres.
+  Sin embarazo y parto, las mujeres suben a 7,9: los partos explican cerca de
+  la mitad de la diferencia.
+
+Las cifras son ingresos, no personas: alguien puede ingresar varias veces.
+
 ## Próximos pasos
 
-- Análisis en SQL y panel en Power BI
+- Comparar Galicia con España
+- Panel en Power BI
 
 ## Fuente
 
