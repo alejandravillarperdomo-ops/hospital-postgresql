@@ -29,6 +29,7 @@ para facilitar el análisis posterior.
 5. Ejecutar `02_dimensiones.sql`
 6. Ejecutar `03_hechos.sql`
 7. Comprobar un dato conocido con `comprobar-coruna.sql`
+8. Ejecutar una a una las consultas de `04_calidad.sql`
 
 ## Problemas resueltos
 
@@ -51,9 +52,25 @@ Al añadir 2023, sus filas no se distinguían de las de 2024. Añadí la columna
 | 2023 | 120.117 | 983.746 | 8,19 |
 | 2024 | 121.675 | 980.536 | 8,06 |
 
+## Control de calidad
+
+Consultas en `04_calidad.sql`:
+
+| Comprobación | Resultado |
+|---|---|
+| Hombres + mujeres = ambos sexos (total de España) | Diferencia máxima de 1 |
+| Provincias = total de España | Diferencia máxima de 2 |
+| Filas con más altas que estancias | Ninguna |
+| Datos que faltan | 5,4 % de las filas cada año |
+
+Las diferencias son compatibles con el redondeo de los datos publicados.
+
+Entre los diagnósticos con más datos ausentes hay combinaciones que no
+pueden darse, como embarazo en hombres o hiperplasia de próstata en mujeres.
+Los he dejado como `NULL` y no como 0, porque el INE no publica esa cifra.
+
 ## Próximos pasos
 
-- Control de calidad
 - Análisis en SQL y panel en Power BI
 
 ## Fuente
